@@ -1,0 +1,13 @@
+# Config overlay for tests on the fixture dataset (Q17).
+# Load with: NIGHTWATCH_CONFIG=config/fixture.yaml
+# Addresses match ingestion/fixture.py (SCANNER_IP, BACKUP_SRC, BACKUP_DST).
+detection:
+  internal_cidrs:
+    - 192.168.10.0/24
+
+allowlists:
+  scanners:
+    - 192.168.10.50
+  backup_hosts:
+    - 192.168.10.60
+    - 192.168.10.200
