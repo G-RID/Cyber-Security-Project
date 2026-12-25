@@ -1,0 +1,14 @@
+title: "Backup transfer (likely harmless)"
+why_it_matters: "This looks like a normal backup moving a lot of data. The risk is {severity}, but a large transfer is only safe when it goes to a place you own."
+immediate:
+  - "Confirm with the backup owner that a job ran between {start} and {end} from {src_ip} to {dst_ip}."
+  - "Check that {dst_ip} is an internal backup host and not an outside address."
+  - "Record the case: the hosts, port {dst_port}, the {flow_count} flows and the time window."
+hardening:
+  - "Add the backup host to the backup allowlist (allowlists.backup_hosts) in the config overlay, with a note on who owns it."
+  - "Record the usual backup hours so that transfers outside them stand out."
+  - "Encrypt backup traffic and limit which hosts may send to the backup server."
+verify:
+  - "Check that the next backup in the same window is marked as expected."
+  - "Confirm that a large transfer to an address not on the allowlist still raises an alert."
+  - "Check that the allowlist change is saved in version control with a reviewer."

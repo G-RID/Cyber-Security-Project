@@ -1,0 +1,16 @@
+title: "Brute-force login attempts"
+why_it_matters: "Repeated password guesses can end in a stolen account. A {severity} case is worth acting on quickly, because a single success gives the attacker a foothold inside."
+immediate:
+  - "Block {src_ip} from reaching port {dst_port} on {dst_ip}."
+  - "Check the login log on {dst_ip} for any success from {src_ip} between {start} and {end}."
+  - "If a login succeeded, lock that account and reset its password now. End its open sessions."
+  - "Review the {flow_count} flows from {src_ip} to see whether other accounts or hosts were tried."
+hardening:
+  - "Lock an account for a short time after a few failed logins."
+  - "Require multi-factor sign-in for the service on port {dst_port}."
+  - "Limit login attempts per source address on {dst_ip}."
+  - "Allow remote logins only from addresses you trust."
+verify:
+  - "Check that no new failed logins from {src_ip} appear after {end}."
+  - "Confirm the lockout rule triggers when you test it with a test account."
+  - "Confirm every account that was targeted has a new password and no open old sessions."

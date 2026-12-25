@@ -1,0 +1,16 @@
+title: "Denial of service"
+why_it_matters: "A flood of traffic can make a service slow or unreachable for real users. A {severity} flood can cause an outage until the traffic is filtered."
+immediate:
+  - "Rate-limit or block traffic from {src_ip} to {dst_ip} on port {dst_port}."
+  - "Check the load on {dst_ip}: CPU, memory and open connections. Note when it started, close to {start}."
+  - "Ask your network provider about upstream filtering if the traffic is too large to block locally."
+  - "Count the sources in the {flow_count} flows. If many addresses take part, filter by pattern instead of one address at a time."
+hardening:
+  - "Set connection limits and timeouts on {dst_ip} so half-open connections are dropped fast."
+  - "Put a reverse proxy or load balancer in front of the service on port {dst_port}."
+  - "Set an alert on flows per second to {dst_ip}."
+  - "Keep a written plan for who to call during a flood."
+verify:
+  - "Check that traffic to {dst_ip} is back to its normal level after {end}."
+  - "Confirm real users can reach the service on port {dst_port}."
+  - "Confirm the rate limit shows hits in the firewall log and the alert fires on a test."

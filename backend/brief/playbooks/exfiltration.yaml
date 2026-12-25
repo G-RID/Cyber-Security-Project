@@ -1,0 +1,16 @@
+title: "Data exfiltration"
+why_it_matters: "Large amounts of data leaving to an outside address may mean your data is being stolen. A {severity} case can lead to a data breach with legal and customer impact."
+immediate:
+  - "Block outgoing traffic from {src_ip} to {dst_ip} right away."
+  - "Work out what was sent. The {flow_count} flows between {start} and {end} show how much left the network."
+  - "Check who was using {src_ip} at that time, and whether the transfer was approved."
+  - "Tell your security lead and data owner now. Keep a record of the times and sizes."
+hardening:
+  - "Set outgoing traffic limits and an alert for large transfers to outside addresses."
+  - "Allow outgoing connections only to destinations you have approved."
+  - "Encrypt sensitive data at rest and restrict who can read it."
+  - "Review which accounts and hosts can reach the data that was moved."
+verify:
+  - "Check that no further traffic from {src_ip} reaches {dst_ip} after {end}."
+  - "Confirm the large-transfer alert fires on a test."
+  - "Confirm every account used on {src_ip} has had its password reset and access reviewed."

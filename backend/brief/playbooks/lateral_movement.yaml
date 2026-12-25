@@ -1,0 +1,16 @@
+title: "Lateral movement"
+why_it_matters: "A host that starts reaching many other internal hosts on admin ports may be used to spread across the network. A {severity} case means one compromised host could become many."
+immediate:
+  - "Isolate {src_ip} from the internal network."
+  - "List the internal hosts it contacted in the {flow_count} flows from {start} to {end}, starting with {dst_ip} on port {dst_port}."
+  - "Check the login logs on those hosts for access from {src_ip}."
+  - "Disable any account that was used from {src_ip} until its owner is confirmed."
+hardening:
+  - "Split the network into zones and block admin ports between them unless needed."
+  - "Allow remote admin access only from a small set of admin hosts."
+  - "Give each admin account its own strong password and require multi-factor sign-in."
+  - "Turn on an alert for one host reaching many internal hosts in a short time."
+verify:
+  - "Check that {src_ip} makes no new internal connections after {end}."
+  - "Confirm that the hosts it reached show no unknown accounts, services or scheduled tasks."
+  - "Test that admin ports on {dst_ip} refuse connections from a non-admin host."

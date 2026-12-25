@@ -1,0 +1,16 @@
+title: "Web application attack"
+why_it_matters: "Attacks on a web application can expose data or let someone run commands on the server. A {severity} case may already have reached your data."
+immediate:
+  - "Block {src_ip} from reaching port {dst_port} on {dst_ip}, or turn on web firewall rules for it."
+  - "Read the web server log on {dst_ip} for requests from {src_ip} between {start} and {end}. Look for odd paths and error spikes."
+  - "Check whether any request returned data it should not have, or created new files on the server."
+  - "Take a copy of the logs from the {flow_count} flows before they rotate."
+hardening:
+  - "Turn on a web application firewall in front of {dst_ip}."
+  - "Check that the application validates all input and uses parameterised database queries."
+  - "Update the web framework and its libraries to the latest patched versions."
+  - "Give the web service account only the permissions it needs."
+verify:
+  - "Check that requests from {src_ip} after {end} are blocked or refused."
+  - "Check the server for unknown files or accounts that appeared since {start}."
+  - "Re-test the affected pages with a normal user and confirm the site works."

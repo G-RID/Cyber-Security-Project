@@ -1,0 +1,14 @@
+title: "Software update download (likely harmless)"
+why_it_matters: "This looks like a host downloading updates from a known update server. The risk is {severity}, but it should be recorded so the alert does not return."
+immediate:
+  - "Confirm that {dst_ip} is a real update server for the software on {src_ip}."
+  - "Check that the download between {start} and {end} used web port {dst_port} and matches a planned update."
+  - "Record the case: the host {src_ip}, the server {dst_ip}, the {flow_count} flows and the time window."
+hardening:
+  - "Add {dst_ip} to the update host allowlist (allowlists.update_hosts) in the config overlay, with a note on who owns it."
+  - "Point hosts at one internal update mirror so that fewer outside addresses need to be trusted."
+  - "Check update signatures so that only genuine packages are installed."
+verify:
+  - "Check that the next update from {dst_ip} is marked as expected."
+  - "Confirm that heavy downloads from an address not on the allowlist still raise an alert."
+  - "Check that the allowlist change is saved in version control with a reviewer."

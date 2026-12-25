@@ -1,0 +1,16 @@
+title: "Botnet check-in"
+why_it_matters: "Small, regular connections to one outside address often mean a host is taking orders from a remote controller. A {severity} case means the host may be under someone else's control."
+immediate:
+  - "Isolate {src_ip} from the network, or at least block its traffic to {dst_ip}."
+  - "Look at the {flow_count} flows from {start} to {end}. Note how regular the timing is."
+  - "List the programs on {src_ip} that open connections. Find the one that talks to {dst_ip} on port {dst_port}."
+  - "Check whether other hosts also talk to {dst_ip}."
+hardening:
+  - "Block the destination {dst_ip} at the firewall and on your DNS filter."
+  - "Allow outgoing traffic only on the ports each host needs."
+  - "Run a full malware scan on {src_ip}. Rebuild the host if it cannot be cleaned with certainty."
+  - "Reset any passwords that were used on {src_ip}."
+verify:
+  - "Check that no traffic from {src_ip} to {dst_ip} appears after {end}."
+  - "Confirm no other host contacts {dst_ip}."
+  - "Confirm the malware scan on {src_ip} is clean before it rejoins the network."

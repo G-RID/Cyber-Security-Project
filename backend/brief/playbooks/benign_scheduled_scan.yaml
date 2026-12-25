@@ -1,0 +1,14 @@
+title: "Scheduled scan (likely harmless)"
+why_it_matters: "This looks like an approved scanner doing its regular job. The risk is {severity}, but it is worth recording so the same alert does not return."
+immediate:
+  - "Confirm with the owner of {src_ip} that a scan was planned between {start} and {end}."
+  - "Record the case: the scanner address {src_ip}, the target {dst_ip}, the {flow_count} flows and the time window."
+  - "If nobody can confirm the scan, treat it as a real port scan and follow the port scan playbook."
+hardening:
+  - "Add {src_ip} to the scanner allowlist (allowlists.scanners) in the config overlay, with a note on who owns it."
+  - "Ask the scanner owner to publish the scan schedule so that you can compare it to alerts."
+  - "Review the allowlist every quarter and remove scanners that are no longer used."
+verify:
+  - "Run the same scan window again and check that it is now marked as scheduled."
+  - "Confirm that a scan from an address not on the allowlist still raises an alert."
+  - "Check that the allowlist change is saved in version control with a reviewer."

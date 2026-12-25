@@ -1,0 +1,15 @@
+title: "Port scan"
+why_it_matters: "A scan maps which services are open on your hosts. It is usually the first step before a targeted attack, so a {severity} scan should be closed off before it leads further."
+immediate:
+  - "Block {src_ip} at the firewall for now, or limit it to a few new connections per minute."
+  - "List every port that {src_ip} touched on {dst_ip} between {start} and {end}. Note the ones that answered."
+  - "Check whether {src_ip} is a known scanner. If it is not, treat the scan as hostile."
+  - "Look at the {flow_count} flows from {src_ip} for any connection that stayed open after the scan."
+hardening:
+  - "Close or firewall every port on {dst_ip} that does not need to be reachable, including {dst_port} if it has no business use."
+  - "Add a rule that rate-limits new connections per source address on the network edge."
+  - "Turn on an alert for one source touching many ports in a short time."
+verify:
+  - "Search the flow log for {src_ip} after {end}. You should see no new connections."
+  - "Scan {dst_ip} from a trusted internal host you own. Only the ports you meant to expose should answer."
+  - "Confirm the new rate-limit rule shows hits in the firewall log."
